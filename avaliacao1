@@ -1,0 +1,97 @@
+import java.util.Scanner;
+
+public class SistemaEscolar{
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        double[] notas = new double[8];
+
+        System.out.println("--- Sistema de Cálculo de Médias Escolares ---");
+
+        // Receber as 8 notas anuais do aluno
+        for (int i = 0; i < 8; i++) {
+            System.out.print("Digite a nota do " + (i + 1) + "º bimestre (0-10): ");
+            if (scanner.hasNextDouble()) {
+                notas[i] = scanner.nextDouble();
+            } else {
+                System.out.println("Entrada inválida. Por favor, digite um número.");
+                scanner.next(); // Limpar a entrada inválida
+                i--; // Repetir o passo
+            }
+        }
+
+        // Calcular médias bimestrais
+        double media1Bim = notas[0];
+        double media2Bim = notas[1];
+        double media3Bim = notas[2];
+        double media4Bim = notas[3];
+        double media5Bim = notas[4];
+        double media6Bim = notas[5];
+        double media7Bim = notas[6];
+        double media8Bim = notas[7];
+
+        // Calcular médias semestrais
+        double media1Semestre = (media1Bim + media2Bim + media3Bim + media4Bim) / 4.0;
+        double media2Semestre = (media5Bim + media6Bim + media7Bim + media8Bim) / 4.0;
+
+        // Calcular média final
+        double mediaFinal = (media1Semestre + media2Semestre) / 2.0;
+
+        // Apresentar os resultados de forma clara
+        System.out.println("\n--- Boletim do Aluno ---");
+        System.out.printf("1º Bimestre: %.1f\n", media1Bim);
+        System.out.printf("2º Bimestre: %.1f\n", media2Bim);
+        System.out.printf("3º Bimestre: %.1f\n", media3Bim);
+        System.out.printf("4º Bimestre: %.1f\n", media4Bim);
+        System.out.printf("1º Semestre: %.1f\n", media1Semestre);
+        System.out.println("--------------------------------");
+        System.out.printf("5º Bimestre: %.1f\n", media5Bim);
+        System.out.printf("6º Bimestre: %.1f\n", media6Bim);
+        System.out.printf("7º Bimestre: %.1f\n", media7Bim);
+        System.out.printf("8º Bimestre: %.1f\n", media8Bim);
+        System.out.printf("2º Semestre: %.1f\n", media2Semestre);
+        System.out.println("--------------------------------");
+        System.out.printf("Média Final: %.1f\n", mediaFinal);
+        System.out.println("--------------------------------");
+
+        scanner.close();
+    }
+}
+
+
+
+
+//avaliacao1part2
+
+import java.util.Scanner;
+
+public class TemperaturaEmGrausCelsius {
+
+    public static void main(String[] args) {
+        // Cria um objeto Scanner para ler a entrada do usuário
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("--- Conversor de Temperaturas ---");
+        System.out.print("Digite a temperatura em graus Celsius (°C): ");
+
+        // Lê a temperatura em Celsius como um número decimal (double)
+        double celsius = scanner.nextDouble();
+
+        // Fecha o scanner para evitar vazamento de recursos
+        scanner.close();
+
+        // Calcula a temperatura em Fahrenheit usando a fórmula: F = (C * 9/5) + 32
+        double fahrenheit = (celsius * 9.0/5.0) + 32;
+
+        // Calcula a temperatura em Kelvin usando a fórmula: K = C + 273.15
+        double kelvin = celsius + 273.15;
+
+        // Exibe os resultados na tela de forma clara e informativa
+        System.out.println("\n--- Resultados da Conversão ---");
+        System.out.printf("Temperatura em Celsius: %.2f °C\n", celsius);
+        System.out.printf("Temperatura em Fahrenheit: %.2f °F\n", fahrenheit);
+        System.out.printf("Temperatura em Kelvin: %.2f K\n", kelvin);
+    }
+}
+
+
